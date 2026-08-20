@@ -341,7 +341,7 @@ def beam_search_batch(
     for entry in beam_tmp:
       if (entry.text_pred not in beam_tmp_kv) or (
           entry.text_pred in beam_tmp_kv
-          and beam_tmp_kv[entry.text_pred].pred_logprob > entry.pred_logprob
+          and beam_tmp_kv[entry.text_pred].pred_logprob < entry.pred_logprob
       ):
         beam_tmp_kv[entry.text_pred] = entry
     beam_tmp = sorted(
